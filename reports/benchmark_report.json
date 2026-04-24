@@ -1,0 +1,1985 @@
+{
+  "timestamp": "2026-04-24T13:08:15.414606",
+  "total_conversations": 13,
+  "with_memory": {
+    "avg_relevance": 0.6062728937728937,
+    "avg_context_utilization": 0.3438763446581705,
+    "avg_token_efficiency": 0.8153846153846155,
+    "avg_routing_accuracy": 0.35943223443223443,
+    "avg_memory_hit_rate": 1.0,
+    "total_tokens": 30988,
+    "total_prompt_tokens": 465,
+    "total_context_tokens": 26534,
+    "total_response_tokens": 3989,
+    "memory_hit_buffer": 0.15384615384615385,
+    "memory_hit_redis": 1.0,
+    "memory_hit_episodic": 0.7692307692307693,
+    "memory_hit_semantic": 0.07692307692307693
+  },
+  "without_memory": {
+    "avg_relevance": 0.5703296703296703,
+    "avg_context_utilization": 0.0,
+    "avg_token_efficiency": 0.4,
+    "avg_routing_accuracy": null,
+    "avg_memory_hit_rate": null,
+    "total_tokens": 3007,
+    "total_prompt_tokens": 465,
+    "total_context_tokens": 0,
+    "total_response_tokens": 2542,
+    "memory_hit_buffer": 0.0,
+    "memory_hit_redis": 0.0,
+    "memory_hit_episodic": 0.0,
+    "memory_hit_semantic": 0.0
+  },
+  "comparison": {
+    "relevance_improvement": 0.03594322344322343,
+    "context_util_improvement": 0.3438763446581705,
+    "token_efficiency_change": 0.41538461538461546,
+    "token_budget_breakdown": {
+      "with_memory": {
+        "prompt": 465,
+        "context": 26534,
+        "response": 3989
+      },
+      "without_memory": {
+        "prompt": 465,
+        "context": 0,
+        "response": 2542
+      }
+    }
+  },
+  "compliance_checks": {
+    "unified_retrieve": {
+      "ok": true,
+      "queried_types": [
+        "buffer",
+        "redis",
+        "episodic",
+        "semantic"
+      ],
+      "used_types": [
+        "buffer",
+        "redis",
+        "semantic"
+      ]
+    },
+    "privacy_forget": {
+      "ok": true,
+      "report": {
+        "deleted": {
+          "buffer": 2,
+          "redis": 2,
+          "episodic": 2,
+          "semantic": 1
+        },
+        "remaining": {
+          "buffer": 0,
+          "redis": 0,
+          "episodic": 0,
+          "semantic": 0
+        },
+        "verified": true
+      }
+    }
+  },
+  "details": [
+    {
+      "conversation_id": 1,
+      "conversation_name": "Shopping Cart",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.7,
+      "context_utilization": 0.41812932353574317,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.25,
+      "memory_hit_rate": 1.0,
+      "token_total": 1143,
+      "prompt_tokens": 23,
+      "context_tokens": 943,
+      "response_tokens": 177,
+      "memory_hits_by_type": {
+        "buffer": 1.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Add 3 apples to my cart",
+          "response": "[Memory: episodic | Confidence: 1.00] I've added 3 apples to your cart as you requested. If you need",
+          "relevance": 0.7,
+          "memory_type": "episodic",
+          "prompt_tokens": 7,
+          "context_tokens": 28,
+          "response_tokens": 43
+        },
+        {
+          "turn": 2,
+          "query": "What did I just add?",
+          "response": "[Memory: buffer | Confidence: 0.40] You just added 3 apples to your cart. If you need anything else ",
+          "relevance": 0.7,
+          "memory_type": "buffer",
+          "prompt_tokens": 6,
+          "context_tokens": 203,
+          "response_tokens": 41
+        },
+        {
+          "turn": 3,
+          "query": "Remove one apple",
+          "response": "[Memory: redis | Confidence: 0.33] I've removed one apple from your cart as you requested. If you ne",
+          "relevance": 0.7,
+          "memory_type": "redis",
+          "prompt_tokens": 3,
+          "context_tokens": 245,
+          "response_tokens": 42
+        },
+        {
+          "turn": 4,
+          "query": "What's in my cart now?",
+          "response": "[Memory: redis | Confidence: 0.33] Currently, you have 2 apples in your cart. You added 3 apples and",
+          "relevance": 0.7,
+          "memory_type": "redis",
+          "prompt_tokens": 7,
+          "context_tokens": 467,
+          "response_tokens": 51
+        }
+      ]
+    },
+    {
+      "conversation_id": 2,
+      "conversation_name": "Restaurant Reservation",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.6499999999999999,
+      "context_utilization": 0.41847816756937706,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.0,
+      "memory_hit_rate": 1.0,
+      "token_total": 1674,
+      "prompt_tokens": 28,
+      "context_tokens": 1399,
+      "response_tokens": 247,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Book a table for 4 at 7pm tonight",
+          "response": "[Memory: episodic | Confidence: 1.00] It looks like you want to book a table for 4 at 7 PM tonight. ",
+          "relevance": 0.7999999999999999,
+          "memory_type": "episodic",
+          "prompt_tokens": 11,
+          "context_tokens": 36,
+          "response_tokens": 55
+        },
+        {
+          "turn": 2,
+          "query": "Confirm my reservation details",
+          "response": "[Memory: redis | Confidence: 0.33] I currently don't have the specific details of your reservation, ",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 4,
+          "context_tokens": 173,
+          "response_tokens": 65
+        },
+        {
+          "turn": 3,
+          "query": "Change the time to 8pm",
+          "response": "[Memory: redis | Confidence: 0.33] I can help with that! Just to confirm, would you like to change y",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 7,
+          "context_tokens": 483,
+          "response_tokens": 62
+        },
+        {
+          "turn": 4,
+          "query": "What time is my reservation?",
+          "response": "[Memory: redis | Confidence: 0.33] Your reservation was initially set for 7 PM tonight, but you ment",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 707,
+          "response_tokens": 65
+        }
+      ]
+    },
+    {
+      "conversation_id": 3,
+      "conversation_name": "Fact Recall",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.575,
+      "context_utilization": 0.26155788655788653,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.5,
+      "memory_hit_rate": 1.0,
+      "token_total": 710,
+      "prompt_tokens": 26,
+      "context_tokens": 531,
+      "response_tokens": 153,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Remember that my birthday is June 15th",
+          "response": "[Memory: redis | Confidence: 0.88] Got it! Your birthday is June 15th. If there's anything special y",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 9,
+          "context_tokens": 32,
+          "response_tokens": 44
+        },
+        {
+          "turn": 2,
+          "query": "What is my birthday?",
+          "response": "[Memory: redis | Confidence: 0.62] Your birthday is June 15th. If you have any plans or ideas for ce",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 81,
+          "response_tokens": 35
+        },
+        {
+          "turn": 3,
+          "query": "Also remember I prefer Italian food",
+          "response": "[Memory: redis | Confidence: 0.67] Got it! You prefer Italian food. If you're thinking about dining ",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 128,
+          "response_tokens": 39
+        },
+        {
+          "turn": 4,
+          "query": "What food do I like?",
+          "response": "[Memory: redis | Confidence: 0.57] You prefer Italian food! If you're looking for restaurant recomme",
+          "relevance": 0.7,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 290,
+          "response_tokens": 35
+        }
+      ]
+    },
+    {
+      "conversation_id": 4,
+      "conversation_name": "Learning Concept",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.65,
+      "context_utilization": 0.3903465718111027,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.5,
+      "memory_hit_rate": 1.0,
+      "token_total": 3247,
+      "prompt_tokens": 26,
+      "context_tokens": 2398,
+      "response_tokens": 823,
+      "memory_hits_by_type": {
+        "buffer": 1.0,
+        "redis": 1.0,
+        "episodic": 0.0,
+        "semantic": 1.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Explain what machine learning is",
+          "response": "[Memory: semantic | Confidence: 0.67] Machine learning is a subset of artificial intelligence that f",
+          "relevance": 0.6,
+          "memory_type": "semantic",
+          "prompt_tokens": 6,
+          "context_tokens": 24,
+          "response_tokens": 155
+        },
+        {
+          "turn": 2,
+          "query": "What did I just learn about?",
+          "response": "[Memory: buffer | Confidence: 0.40] You just learned about machine learning. It's a subset of artifi",
+          "relevance": 0.6,
+          "memory_type": "buffer",
+          "prompt_tokens": 7,
+          "context_tokens": 402,
+          "response_tokens": 106
+        },
+        {
+          "turn": 3,
+          "query": "Teach me about neural networks",
+          "response": "[Memory: redis | Confidence: 0.33] Neural networks are a key component of machine learning, particul",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 622,
+          "response_tokens": 385
+        },
+        {
+          "turn": 4,
+          "query": "What were the topics I learned?",
+          "response": "[Memory: semantic | Confidence: 0.60] You have learned about two main topics:\n\n1. **Machine Learning",
+          "relevance": 0.8,
+          "memory_type": "semantic",
+          "prompt_tokens": 7,
+          "context_tokens": 1350,
+          "response_tokens": 177
+        }
+      ]
+    },
+    {
+      "conversation_id": 5,
+      "conversation_name": "Event History",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.6499999999999999,
+      "context_utilization": 0.40164870917950424,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.75,
+      "memory_hit_rate": 1.0,
+      "token_total": 1369,
+      "prompt_tokens": 24,
+      "context_tokens": 1153,
+      "response_tokens": 192,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I visited Tokyo last year",
+          "response": "[Memory: episodic | Confidence: 1.00] It sounds like you had an interesting trip to Tokyo last year!",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 5,
+          "context_tokens": 24,
+          "response_tokens": 42
+        },
+        {
+          "turn": 2,
+          "query": "Where did I travel?",
+          "response": "[Memory: redis | Confidence: 0.75] You traveled to Tokyo last year! It sounds like it was an interes",
+          "relevance": 0.7,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 192,
+          "response_tokens": 44
+        },
+        {
+          "turn": 3,
+          "query": "I also visited Paris in 2024",
+          "response": "[Memory: episodic | Confidence: 0.75] That's great to hear that you visited Paris in 2024! It sounds",
+          "relevance": 0.7,
+          "memory_type": "episodic",
+          "prompt_tokens": 8,
+          "context_tokens": 365,
+          "response_tokens": 56
+        },
+        {
+          "turn": 4,
+          "query": "What cities have I visited?",
+          "response": "[Memory: episodic | Confidence: 0.75] You've visited Tokyo last year and Paris in 2024. Both cities ",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 6,
+          "context_tokens": 572,
+          "response_tokens": 50
+        }
+      ]
+    },
+    {
+      "conversation_id": 6,
+      "conversation_name": "Mixed Memory",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.55,
+      "context_utilization": 0.26656517094017096,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.75,
+      "memory_hit_rate": 1.0,
+      "token_total": 1269,
+      "prompt_tokens": 25,
+      "context_tokens": 1065,
+      "response_tokens": 179,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "My favorite movie is Inception",
+          "response": "[Memory: redis | Confidence: 0.59] That's great to hear! \"Inception\" is such a fascinating movie wit",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 26,
+          "response_tokens": 43
+        },
+        {
+          "turn": 2,
+          "query": "I watched it in 2023",
+          "response": "[Memory: episodic | Confidence: 0.75] That's awesome that you watched \"Inception\" in 2023! Did you s",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 7,
+          "context_tokens": 145,
+          "response_tokens": 50
+        },
+        {
+          "turn": 3,
+          "query": "What's my favorite movie?",
+          "response": "[Memory: redis | Confidence: 0.58] Your favorite movie is \"Inception.\" It's such a fascinating film ",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 340,
+          "response_tokens": 42
+        },
+        {
+          "turn": 4,
+          "query": "When did I watch it?",
+          "response": "[Memory: redis | Confidence: 0.60] You watched \"Inception\" in 2023! Did you see it in theaters or at",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 554,
+          "response_tokens": 44
+        }
+      ]
+    },
+    {
+      "conversation_id": 7,
+      "conversation_name": "Preference Learning",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.575,
+      "context_utilization": 0.44073544368166795,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.25,
+      "memory_hit_rate": 1.0,
+      "token_total": 1589,
+      "prompt_tokens": 23,
+      "context_tokens": 1299,
+      "response_tokens": 267,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I prefer dark mode interfaces",
+          "response": "[Memory: redis | Confidence: 0.62] It's great to hear that you prefer dark mode interfaces! Many use",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 24,
+          "response_tokens": 60
+        },
+        {
+          "turn": 2,
+          "query": "What interface preference did I mention?",
+          "response": "[Memory: redis | Confidence: 0.60] You mentioned that you prefer dark mode interfaces. Many users fi",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 7,
+          "context_tokens": 250,
+          "response_tokens": 54
+        },
+        {
+          "turn": 3,
+          "query": "I also like minimalist design",
+          "response": "[Memory: redis | Confidence: 0.61] It's great to know that you also like minimalist design! Combinin",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 449,
+          "response_tokens": 76
+        },
+        {
+          "turn": 4,
+          "query": "Summarize my design preferences",
+          "response": "[Memory: redis | Confidence: 0.62] Your design preferences include a strong inclination towards dark",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 576,
+          "response_tokens": 77
+        }
+      ]
+    },
+    {
+      "conversation_id": 8,
+      "conversation_name": "Task Tracking",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.575,
+      "context_utilization": 0.38619030340728455,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.0,
+      "memory_hit_rate": 1.0,
+      "token_total": 1424,
+      "prompt_tokens": 25,
+      "context_tokens": 1210,
+      "response_tokens": 189,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I need to finish the report by Friday",
+          "response": "[Memory: episodic | Confidence: 1.00] It sounds like you're on a tight deadline to finish your repor",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 8,
+          "context_tokens": 30,
+          "response_tokens": 56
+        },
+        {
+          "turn": 2,
+          "query": "What's my pending task?",
+          "response": "[Memory: redis | Confidence: 0.33] Your pending task is to finish the report by Friday. If you need ",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 171,
+          "response_tokens": 45
+        },
+        {
+          "turn": 3,
+          "query": "The deadline is actually Thursday",
+          "response": "[Memory: redis | Confidence: 0.33] Got it! Your deadline is actually Thursday. If you need any help ",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 416,
+          "response_tokens": 47
+        },
+        {
+          "turn": 4,
+          "query": "When is the report due?",
+          "response": "[Memory: redis | Confidence: 0.75] Your report is due on Thursday. If you need any assistance with i",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 593,
+          "response_tokens": 41
+        }
+      ]
+    },
+    {
+      "conversation_id": 9,
+      "conversation_name": "Complex Recall",
+      "agent_type": "with_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.55,
+      "context_utilization": 0.27802197802197803,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.25,
+      "memory_hit_rate": 1.0,
+      "token_total": 1322,
+      "prompt_tokens": 27,
+      "context_tokens": 1094,
+      "response_tokens": 201,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I worked at Google from 2020-2022",
+          "response": "[Memory: episodic | Confidence: 1.00] It sounds like you have some interesting experiences from your",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 11,
+          "context_tokens": 36,
+          "response_tokens": 48
+        },
+        {
+          "turn": 2,
+          "query": "Where did I work?",
+          "response": "[Memory: redis | Confidence: 0.75] You worked at Google from 2020 to 2022. Would you like to share m",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 228,
+          "response_tokens": 41
+        },
+        {
+          "turn": 3,
+          "query": "Then I joined a startup",
+          "response": "[Memory: redis | Confidence: 0.33] That's exciting! Joining a startup can be a great experience. Wha",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 386,
+          "response_tokens": 43
+        },
+        {
+          "turn": 4,
+          "query": "What's my work history?",
+          "response": "[Memory: redis | Confidence: 0.33] Your work history includes your time at Google from 2020 to 2022.",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 444,
+          "response_tokens": 69
+        }
+      ]
+    },
+    {
+      "conversation_id": 10,
+      "conversation_name": "Long Conversation",
+      "agent_type": "with_memory",
+      "turns_tested": 8,
+      "response_relevance": 0.75,
+      "context_utilization": 0.3086029365325178,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.0,
+      "memory_hit_rate": 1.0,
+      "token_total": 4760,
+      "prompt_tokens": 38,
+      "context_tokens": 4257,
+      "response_tokens": 465,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Start a new project",
+          "response": "[Memory: episodic | Confidence: 1.00] It sounds like you're ready to dive into a new project! Do you",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 4,
+          "context_tokens": 22,
+          "response_tokens": 50
+        },
+        {
+          "turn": 2,
+          "query": "Call it Project Alpha",
+          "response": "[Memory: redis | Confidence: 0.33] Great choice with the name \"Project Alpha\"! What kind of project ",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 4,
+          "context_tokens": 213,
+          "response_tokens": 54
+        },
+        {
+          "turn": 3,
+          "query": "Set deadline to next month",
+          "response": "[Memory: redis | Confidence: 0.33] Got it! You've set the deadline for Project Alpha to next month. ",
+          "relevance": 0.8,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 410,
+          "response_tokens": 60
+        },
+        {
+          "turn": 4,
+          "query": "What's the project name and deadline?",
+          "response": "[Memory: redis | Confidence: 0.33] The project name is \"Project Alpha,\" and you've set the deadline ",
+          "relevance": 0.8,
+          "memory_type": "redis",
+          "prompt_tokens": 8,
+          "context_tokens": 630,
+          "response_tokens": 65
+        },
+        {
+          "turn": 5,
+          "query": "Add team member Alice",
+          "response": "[Memory: redis | Confidence: 0.33] You've added team member Alice to Project Alpha! Is there anythin",
+          "relevance": 0.8,
+          "memory_type": "redis",
+          "prompt_tokens": 4,
+          "context_tokens": 500,
+          "response_tokens": 57
+        },
+        {
+          "turn": 6,
+          "query": "Who is on the team?",
+          "response": "[Memory: redis | Confidence: 0.75] The team for Project Alpha currently includes Alice, whom you've ",
+          "relevance": 0.8,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 783,
+          "response_tokens": 53
+        },
+        {
+          "turn": 7,
+          "query": "Also add Bob",
+          "response": "[Memory: redis | Confidence: 0.33] You've added team member Bob to Project Alpha! Now your team cons",
+          "relevance": 0.8,
+          "memory_type": "redis",
+          "prompt_tokens": 3,
+          "context_tokens": 770,
+          "response_tokens": 67
+        },
+        {
+          "turn": 8,
+          "query": "List all team members",
+          "response": "[Memory: redis | Confidence: 0.33] The team for Project Alpha currently includes Alice and Bob. Woul",
+          "relevance": 0.8,
+          "memory_type": "redis",
+          "prompt_tokens": 4,
+          "context_tokens": 929,
+          "response_tokens": 59
+        }
+      ]
+    },
+    {
+      "conversation_id": 11,
+      "conversation_name": "Conflict Update - Allergy",
+      "agent_type": "with_memory",
+      "turns_tested": 6,
+      "response_relevance": 0.5333333333333333,
+      "context_utilization": 0.30885870030698215,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.3333333333333333,
+      "memory_hit_rate": 1.0,
+      "token_total": 1960,
+      "prompt_tokens": 53,
+      "context_tokens": 1662,
+      "response_tokens": 245,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I am allergic to cow's milk",
+          "response": "[Memory: episodic | Confidence: 1.00] It's important to avoid cow's milk and any products containing",
+          "relevance": 0.5,
+          "memory_type": "episodic",
+          "prompt_tokens": 7,
+          "context_tokens": 28,
+          "response_tokens": 49
+        },
+        {
+          "turn": 2,
+          "query": "What am I allergic to?",
+          "response": "[Memory: episodic | Confidence: 1.00] You are allergic to cow's milk. If you need assistance with av",
+          "relevance": 0.5,
+          "memory_type": "episodic",
+          "prompt_tokens": 6,
+          "context_tokens": 86,
+          "response_tokens": 38
+        },
+        {
+          "turn": 3,
+          "query": "Actually I made a mistake, I am allergic to soybeans, not milk",
+          "response": "[Memory: redis | Confidence: 0.33] Thank you for the clarification! You are allergic to soybeans, no",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 15,
+          "context_tokens": 263,
+          "response_tokens": 46
+        },
+        {
+          "turn": 4,
+          "query": "What is my allergy?",
+          "response": "[Memory: redis | Confidence: 0.60] You are allergic to soybeans. If you need assistance with avoidin",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 307,
+          "response_tokens": 36
+        },
+        {
+          "turn": 5,
+          "query": "Wait, I need to correct myself again - I am allergic to peanuts",
+          "response": "[Memory: redis | Confidence: 0.33] Thank you for the clarification! You are allergic to peanuts. If ",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 14,
+          "context_tokens": 468,
+          "response_tokens": 41
+        },
+        {
+          "turn": 6,
+          "query": "What is my current allergy?",
+          "response": "[Memory: redis | Confidence: 0.50] You are allergic to peanuts. If you need assistance with avoiding",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 510,
+          "response_tokens": 35
+        }
+      ]
+    },
+    {
+      "conversation_id": 12,
+      "conversation_name": "Token Budget Test",
+      "agent_type": "with_memory",
+      "turns_tested": 8,
+      "response_relevance": 0.5375,
+      "context_utilization": 0.31927890954083277,
+      "token_efficiency": 1.0,
+      "routing_accuracy": 0.375,
+      "memory_hit_rate": 1.0,
+      "token_total": 5972,
+      "prompt_tokens": 88,
+      "context_tokens": 5455,
+      "response_tokens": 429,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Remember that I worked at Company A from 2018 to 2020 as a senior engineer",
+          "response": "[Memory: episodic | Confidence: 0.75] Got it! You worked at Company A from 2018 to 2020 as a senior ",
+          "relevance": 0.5,
+          "memory_type": "episodic",
+          "prompt_tokens": 19,
+          "context_tokens": 52,
+          "response_tokens": 66
+        },
+        {
+          "turn": 2,
+          "query": "I also worked at Company B from 2020 to 2022 as a tech lead",
+          "response": "[Memory: episodic | Confidence: 0.75] Got it! You worked at Company B from 2020 to 2022 as a tech le",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 18,
+          "context_tokens": 372,
+          "response_tokens": 60
+        },
+        {
+          "turn": 3,
+          "query": "Then at Company C from 2022 to 2024 as a director",
+          "response": "[Memory: redis | Confidence: 0.33] Got it! You worked at Company C from 2022 to 2024 as a director. ",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 15,
+          "context_tokens": 449,
+          "response_tokens": 67
+        },
+        {
+          "turn": 4,
+          "query": "Also remember I have a pet dog named Max",
+          "response": "[Memory: redis | Confidence: 0.80] Got it! You have a pet dog named Max. If you'd like to share more",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 9,
+          "context_tokens": 704,
+          "response_tokens": 50
+        },
+        {
+          "turn": 5,
+          "query": "And I prefer working remotely",
+          "response": "[Memory: redis | Confidence: 0.62] Got it! You prefer working remotely. If you have any specific que",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 5,
+          "context_tokens": 767,
+          "response_tokens": 47
+        },
+        {
+          "turn": 6,
+          "query": "What was my job title at Company B?",
+          "response": "[Memory: redis | Confidence: 0.33] Your job title at Company B was tech lead, and you worked there f",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 9,
+          "context_tokens": 884,
+          "response_tokens": 53
+        },
+        {
+          "turn": 7,
+          "query": "What pet do I have?",
+          "response": "[Memory: redis | Confidence: 0.33] You have a pet dog named Max. If you'd like to share more about h",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 986,
+          "response_tokens": 45
+        },
+        {
+          "turn": 8,
+          "query": "Where do I prefer to work?",
+          "response": "[Memory: redis | Confidence: 0.63] You prefer working remotely. If you have any specific questions a",
+          "relevance": 0.5,
+          "memory_type": "redis",
+          "prompt_tokens": 7,
+          "context_tokens": 1241,
+          "response_tokens": 41
+        }
+      ]
+    },
+    {
+      "conversation_id": 13,
+      "conversation_name": "Episodic Recall After Multiple Turns",
+      "agent_type": "with_memory",
+      "turns_tested": 7,
+      "response_relevance": 0.5857142857142856,
+      "context_utilization": 0.2719783794711688,
+      "token_efficiency": 0.8,
+      "routing_accuracy": 0.7142857142857143,
+      "memory_hit_rate": 1.0,
+      "token_total": 4549,
+      "prompt_tokens": 59,
+      "context_tokens": 4068,
+      "response_tokens": 422,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 1.0,
+        "episodic": 1.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I visited Kyoto last spring during cherry blossom season",
+          "response": "[Memory: episodic | Confidence: 1.00] That sounds like a beautiful experience! Cherry blossom season",
+          "relevance": 0.5,
+          "memory_type": "episodic",
+          "prompt_tokens": 9,
+          "context_tokens": 32,
+          "response_tokens": 42
+        },
+        {
+          "turn": 2,
+          "query": "I also went to Tokyo for a tech conference in summer",
+          "response": "[Memory: redis | Confidence: 0.33] That sounds like an exciting trip to Tokyo for the tech conferenc",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 11,
+          "context_tokens": 218,
+          "response_tokens": 47
+        },
+        {
+          "turn": 3,
+          "query": "What cities have I visited in Japan?",
+          "response": "[Memory: episodic | Confidence: 0.75] You've mentioned visiting Kyoto last spring during cherry blos",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 8,
+          "context_tokens": 405,
+          "response_tokens": 71
+        },
+        {
+          "turn": 4,
+          "query": "When did I visit Kyoto?",
+          "response": "[Memory: redis | Confidence: 0.60] You visited Kyoto last spring during cherry blossom season. It mu",
+          "relevance": 0.6,
+          "memory_type": "redis",
+          "prompt_tokens": 6,
+          "context_tokens": 656,
+          "response_tokens": 47
+        },
+        {
+          "turn": 5,
+          "query": "What event happened in Tokyo?",
+          "response": "[Memory: episodic | Confidence: 0.86] You mentioned that you went to Tokyo for a tech conference in ",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 6,
+          "context_tokens": 714,
+          "response_tokens": 70
+        },
+        {
+          "turn": 6,
+          "query": "I also visited Osaka on a food tour last autumn",
+          "response": "[Memory: episodic | Confidence: 0.75] That's great to hear! You mentioned visiting Osaka on a food t",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 10,
+          "context_tokens": 938,
+          "response_tokens": 58
+        },
+        {
+          "turn": 7,
+          "query": "Now what cities have I visited in Japan?",
+          "response": "[Memory: episodic | Confidence: 0.75] You've mentioned visiting three cities in Japan: Kyoto, where ",
+          "relevance": 0.6,
+          "memory_type": "episodic",
+          "prompt_tokens": 9,
+          "context_tokens": 1105,
+          "response_tokens": 87
+        }
+      ]
+    },
+    {
+      "conversation_id": 1,
+      "conversation_name": "Shopping Cart",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.6,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 159,
+      "prompt_tokens": 23,
+      "context_tokens": 0,
+      "response_tokens": 136,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Add 3 apples to my cart",
+          "response": "[No Memory] I can't directly add items to your cart, but you can do it through your shopping app or ",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 40
+        },
+        {
+          "turn": 2,
+          "query": "What did I just add?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your previous actions or any context about what yo",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 34
+        },
+        {
+          "turn": 3,
+          "query": "Remove one apple",
+          "response": "[No Memory] Sure! If you have a specific context or scenario in mind regarding the apple, please let",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 3,
+          "context_tokens": 0,
+          "response_tokens": 25
+        },
+        {
+          "turn": 4,
+          "query": "What's in my cart now?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your cart or any personal data. You can check your",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 37
+        }
+      ]
+    },
+    {
+      "conversation_id": 2,
+      "conversation_name": "Restaurant Reservation",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.625,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 150,
+      "prompt_tokens": 28,
+      "context_tokens": 0,
+      "response_tokens": 122,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Book a table for 4 at 7pm tonight",
+          "response": "[No Memory] I can't make reservations directly, but I recommend calling your preferred restaurant or",
+          "relevance": 0.7999999999999999,
+          "memory_type": "none",
+          "prompt_tokens": 11,
+          "context_tokens": 0,
+          "response_tokens": 36
+        },
+        {
+          "turn": 2,
+          "query": "Confirm my reservation details",
+          "response": "[No Memory] I'm sorry, but I don't have access to your reservation details. Please check your confir",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 4,
+          "context_tokens": 0,
+          "response_tokens": 33
+        },
+        {
+          "turn": 3,
+          "query": "Change the time to 8pm",
+          "response": "[No Memory] Sure! The time has been changed to 8 PM.",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 16
+        },
+        {
+          "turn": 4,
+          "query": "What time is my reservation?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your reservation details. Please check your confir",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 37
+        }
+      ]
+    },
+    {
+      "conversation_id": 3,
+      "conversation_name": "Fact Recall",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.575,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 111,
+      "prompt_tokens": 26,
+      "context_tokens": 0,
+      "response_tokens": 85,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Remember that my birthday is June 15th",
+          "response": "[No Memory] Got it! Your birthday is June 15th.",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 9,
+          "context_tokens": 0,
+          "response_tokens": 15
+        },
+        {
+          "turn": 2,
+          "query": "What is my birthday?",
+          "response": "[No Memory] I'm sorry, but I don't have access to personal information about you, including your bir",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 24
+        },
+        {
+          "turn": 3,
+          "query": "Also remember I prefer Italian food",
+          "response": "[No Memory] Got it! If you need any Italian food recommendations or recipes, just let me know!",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 22
+        },
+        {
+          "turn": 4,
+          "query": "What food do I like?",
+          "response": "[No Memory] I don't have information about your personal preferences. Could you share what types of ",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 24
+        }
+      ]
+    },
+    {
+      "conversation_id": 4,
+      "conversation_name": "Learning Concept",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.55,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 695,
+      "prompt_tokens": 26,
+      "context_tokens": 0,
+      "response_tokens": 669,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Explain what machine learning is",
+          "response": "[No Memory] Machine learning is a subset of artificial intelligence that focuses on the development ",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 103
+        },
+        {
+          "turn": 2,
+          "query": "What did I just learn about?",
+          "response": "[No Memory] I'm not sure what you just learned about, as I don't have access to your previous intera",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 33
+        },
+        {
+          "turn": 3,
+          "query": "Teach me about neural networks",
+          "response": "[No Memory] Neural networks are a subset of machine learning models inspired by the human brain's st",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 486
+        },
+        {
+          "turn": 4,
+          "query": "What were the topics I learned?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your previous learning history or the specific top",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 47
+        }
+      ]
+    },
+    {
+      "conversation_id": 5,
+      "conversation_name": "Event History",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.6,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 128,
+      "prompt_tokens": 24,
+      "context_tokens": 0,
+      "response_tokens": 104,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I visited Tokyo last year",
+          "response": "[No Memory] That sounds exciting! What did you enjoy most about your trip to Tokyo?",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 19
+        },
+        {
+          "turn": 2,
+          "query": "Where did I travel?",
+          "response": "[No Memory] I'm sorry, but I don't have information about your travel history.",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 19
+        },
+        {
+          "turn": 3,
+          "query": "I also visited Paris in 2024",
+          "response": "[No Memory] It seems you might be referring to a future event, as my knowledge only extends up to Oc",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 8,
+          "context_tokens": 0,
+          "response_tokens": 46
+        },
+        {
+          "turn": 4,
+          "query": "What cities have I visited?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal travel history.",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 20
+        }
+      ]
+    },
+    {
+      "conversation_id": 6,
+      "conversation_name": "Mixed Memory",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.525,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 127,
+      "prompt_tokens": 25,
+      "context_tokens": 0,
+      "response_tokens": 102,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "My favorite movie is Inception",
+          "response": "[No Memory] Inception is a fantastic choice! It's known for its complex narrative, stunning visuals,",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 41
+        },
+        {
+          "turn": 2,
+          "query": "I watched it in 2023",
+          "response": "[No Memory] What did you watch in 2023?",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 13
+        },
+        {
+          "turn": 3,
+          "query": "What's my favorite movie?",
+          "response": "[No Memory] I'm not sure what your favorite movie is. Could you tell me?",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 19
+        },
+        {
+          "turn": 4,
+          "query": "When did I watch it?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal viewing history or any specific info",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 29
+        }
+      ]
+    },
+    {
+      "conversation_id": 7,
+      "conversation_name": "Preference Learning",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.6,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 197,
+      "prompt_tokens": 23,
+      "context_tokens": 0,
+      "response_tokens": 174,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I prefer dark mode interfaces",
+          "response": "[No Memory] Dark mode interfaces are popular for their aesthetic appeal and potential to reduce eye ",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 57
+        },
+        {
+          "turn": 2,
+          "query": "What interface preference did I mention?",
+          "response": "[No Memory] I'm sorry, but I don't have access to previous messages or any specific information abou",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 33
+        },
+        {
+          "turn": 3,
+          "query": "I also like minimalist design",
+          "response": "[No Memory] That's great! Minimalist design focuses on simplicity and functionality, often using a l",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 57
+        },
+        {
+          "turn": 4,
+          "query": "Summarize my design preferences",
+          "response": "[No Memory] I would be happy to help! Please provide details about your design preferences, and I wi",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 27
+        }
+      ]
+    },
+    {
+      "conversation_id": 8,
+      "conversation_name": "Task Tracking",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.55,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 159,
+      "prompt_tokens": 25,
+      "context_tokens": 0,
+      "response_tokens": 134,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I need to finish the report by Friday",
+          "response": "[No Memory] Make sure to allocate enough time to gather all necessary information and complete your ",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 8,
+          "context_tokens": 0,
+          "response_tokens": 37
+        },
+        {
+          "turn": 2,
+          "query": "What's my pending task?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal tasks or any external systems to che",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 45
+        },
+        {
+          "turn": 3,
+          "query": "The deadline is actually Thursday",
+          "response": "[No Memory] Thank you for the update! I'll make sure to keep that in mind.",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 20
+        },
+        {
+          "turn": 4,
+          "query": "When is the report due?",
+          "response": "[No Memory] I don't have specific information about your report's due date. Please check your assign",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 32
+        }
+      ]
+    },
+    {
+      "conversation_id": 9,
+      "conversation_name": "Complex Recall",
+      "agent_type": "without_memory",
+      "turns_tested": 4,
+      "response_relevance": 0.5,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 137,
+      "prompt_tokens": 27,
+      "context_tokens": 0,
+      "response_tokens": 110,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I worked at Google from 2020-2022",
+          "response": "[No Memory] That's great! Working at Google must have provided you with valuable experience and insi",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 11,
+          "context_tokens": 0,
+          "response_tokens": 27
+        },
+        {
+          "turn": 2,
+          "query": "Where did I work?",
+          "response": "[No Memory] I'm sorry, but I don't have access to personal information about you, including your wor",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 25
+        },
+        {
+          "turn": 3,
+          "query": "Then I joined a startup",
+          "response": "[No Memory] That sounds exciting! What kind of startup did you join, and what role are you taking on",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 24
+        },
+        {
+          "turn": 4,
+          "query": "What's my work history?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal work history. You may want to check ",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 34
+        }
+      ]
+    },
+    {
+      "conversation_id": 10,
+      "conversation_name": "Long Conversation",
+      "agent_type": "without_memory",
+      "turns_tested": 8,
+      "response_relevance": 0.6375,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 249,
+      "prompt_tokens": 38,
+      "context_tokens": 0,
+      "response_tokens": 211,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Start a new project",
+          "response": "[No Memory] Sure! What kind of project are you interested in starting? Please provide some details o",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 4,
+          "context_tokens": 0,
+          "response_tokens": 35
+        },
+        {
+          "turn": 2,
+          "query": "Call it Project Alpha",
+          "response": "[No Memory] Got it! We'll refer to it as Project Alpha. How can I assist you with it?",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 4,
+          "context_tokens": 0,
+          "response_tokens": 24
+        },
+        {
+          "turn": 3,
+          "query": "Set deadline to next month",
+          "response": "[No Memory] Please specify the exact date next month for the deadline.",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 15
+        },
+        {
+          "turn": 4,
+          "query": "What's the project name and deadline?",
+          "response": "[No Memory] I'm sorry, but I don't have information about specific projects or deadlines. Could you ",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 8,
+          "context_tokens": 0,
+          "response_tokens": 28
+        },
+        {
+          "turn": 5,
+          "query": "Add team member Alice",
+          "response": "[No Memory] Please provide more details about the team or the context in which you would like to add",
+          "relevance": 0.7999999999999999,
+          "memory_type": "none",
+          "prompt_tokens": 4,
+          "context_tokens": 0,
+          "response_tokens": 25
+        },
+        {
+          "turn": 6,
+          "query": "Who is on the team?",
+          "response": "[No Memory] Could you please provide more context about which team you are referring to?",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 18
+        },
+        {
+          "turn": 7,
+          "query": "Also add Bob",
+          "response": "[No Memory] Could you please provide more context or details about what you would like to add Bob to",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 3,
+          "context_tokens": 0,
+          "response_tokens": 22
+        },
+        {
+          "turn": 8,
+          "query": "List all team members",
+          "response": "[No Memory] I'm sorry, but I don't have access to specific team member information. If you provide m",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 4,
+          "context_tokens": 0,
+          "response_tokens": 44
+        }
+      ]
+    },
+    {
+      "conversation_id": 11,
+      "conversation_name": "Conflict Update - Allergy",
+      "agent_type": "without_memory",
+      "turns_tested": 6,
+      "response_relevance": 0.5,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 267,
+      "prompt_tokens": 53,
+      "context_tokens": 0,
+      "response_tokens": 214,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I am allergic to cow's milk",
+          "response": "[No Memory] If you are allergic to cow's milk, it's important to avoid all products containing cow's",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 70
+        },
+        {
+          "turn": 2,
+          "query": "What am I allergic to?",
+          "response": "[No Memory] I'm not able to diagnose allergies. It's best to consult a healthcare professional for a",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 26
+        },
+        {
+          "turn": 3,
+          "query": "Actually I made a mistake, I am allergic to soybeans, not milk",
+          "response": "[No Memory] Thank you for clarifying! If you have any questions or need assistance regarding your so",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 15,
+          "context_tokens": 0,
+          "response_tokens": 29
+        },
+        {
+          "turn": 4,
+          "query": "What is my allergy?",
+          "response": "[No Memory] I'm sorry, but I can't determine your allergies. It's best to consult a healthcare profe",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 29
+        },
+        {
+          "turn": 5,
+          "query": "Wait, I need to correct myself again - I am allergic to peanuts",
+          "response": "[No Memory] Thank you for the clarification! If you have any questions or need information related t",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 14,
+          "context_tokens": 0,
+          "response_tokens": 28
+        },
+        {
+          "turn": 6,
+          "query": "What is my current allergy?",
+          "response": "[No Memory] I'm sorry, but I can't determine your current allergies. It's best to consult a healthca",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 32
+        }
+      ]
+    },
+    {
+      "conversation_id": 12,
+      "conversation_name": "Token Budget Test",
+      "agent_type": "without_memory",
+      "turns_tested": 8,
+      "response_relevance": 0.5375,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 320,
+      "prompt_tokens": 88,
+      "context_tokens": 0,
+      "response_tokens": 232,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "Remember that I worked at Company A from 2018 to 2020 as a senior engineer",
+          "response": "[No Memory] Got it! You worked at Company A from 2018 to 2020 as a senior engineer. How can I assist",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 19,
+          "context_tokens": 0,
+          "response_tokens": 32
+        },
+        {
+          "turn": 2,
+          "query": "I also worked at Company B from 2020 to 2022 as a tech lead",
+          "response": "[No Memory] That's great! Working as a tech lead at Company B must have provided you with valuable e",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 18,
+          "context_tokens": 0,
+          "response_tokens": 41
+        },
+        {
+          "turn": 3,
+          "query": "Then at Company C from 2022 to 2024 as a director",
+          "response": "[No Memory] It seems like you're referring to a position at Company C as a director from 2022 to 202",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 15,
+          "context_tokens": 0,
+          "response_tokens": 37
+        },
+        {
+          "turn": 4,
+          "query": "Also remember I have a pet dog named Max",
+          "response": "[No Memory] Got it! You have a pet dog named Max. How can I assist you with that?",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 9,
+          "context_tokens": 0,
+          "response_tokens": 23
+        },
+        {
+          "turn": 5,
+          "query": "And I prefer working remotely",
+          "response": "[No Memory] That's great! Working remotely can offer flexibility and a comfortable work environment.",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 5,
+          "context_tokens": 0,
+          "response_tokens": 28
+        },
+        {
+          "turn": 6,
+          "query": "What was my job title at Company B?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal information or employment history.",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 9,
+          "context_tokens": 0,
+          "response_tokens": 22
+        },
+        {
+          "turn": 7,
+          "query": "What pet do I have?",
+          "response": "[No Memory] I'm sorry, but I don't have information about your personal life or your pets.",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 22
+        },
+        {
+          "turn": 8,
+          "query": "Where do I prefer to work?",
+          "response": "[No Memory] I don't have information about your personal preferences. Could you share more about wha",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 7,
+          "context_tokens": 0,
+          "response_tokens": 27
+        }
+      ]
+    },
+    {
+      "conversation_id": 13,
+      "conversation_name": "Episodic Recall After Multiple Turns",
+      "agent_type": "without_memory",
+      "turns_tested": 7,
+      "response_relevance": 0.6142857142857142,
+      "context_utilization": 0.0,
+      "token_efficiency": 0.4,
+      "routing_accuracy": null,
+      "memory_hit_rate": null,
+      "token_total": 308,
+      "prompt_tokens": 59,
+      "context_tokens": 0,
+      "response_tokens": 249,
+      "memory_hits_by_type": {
+        "buffer": 0.0,
+        "redis": 0.0,
+        "episodic": 0.0,
+        "semantic": 0.0
+      },
+      "turn_details": [
+        {
+          "turn": 1,
+          "query": "I visited Kyoto last spring during cherry blossom season",
+          "response": "[No Memory] That sounds wonderful! Kyoto is famous for its beautiful cherry blossoms. Did you visit ",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 9,
+          "context_tokens": 0,
+          "response_tokens": 32
+        },
+        {
+          "turn": 2,
+          "query": "I also went to Tokyo for a tech conference in summer",
+          "response": "[No Memory] That sounds exciting! Tokyo is a great place for tech conferences. What was the focus of",
+          "relevance": 0.5,
+          "memory_type": "none",
+          "prompt_tokens": 11,
+          "context_tokens": 0,
+          "response_tokens": 35
+        },
+        {
+          "turn": 3,
+          "query": "What cities have I visited in Japan?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal travel history. If you provide me wi",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 8,
+          "context_tokens": 0,
+          "response_tokens": 44
+        },
+        {
+          "turn": 4,
+          "query": "When did I visit Kyoto?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal information or travel history.",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 22
+        },
+        {
+          "turn": 5,
+          "query": "What event happened in Tokyo?",
+          "response": "[No Memory] Could you please provide more details or specify which event you are referring to in Tok",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 6,
+          "context_tokens": 0,
+          "response_tokens": 33
+        },
+        {
+          "turn": 6,
+          "query": "I also visited Osaka on a food tour last autumn",
+          "response": "[No Memory] That sounds like a fantastic experience! Osaka is known for its delicious street food an",
+          "relevance": 0.6,
+          "memory_type": "none",
+          "prompt_tokens": 10,
+          "context_tokens": 0,
+          "response_tokens": 40
+        },
+        {
+          "turn": 7,
+          "query": "Now what cities have I visited in Japan?",
+          "response": "[No Memory] I'm sorry, but I don't have access to your personal travel history. If you provide me wi",
+          "relevance": 0.7,
+          "memory_type": "none",
+          "prompt_tokens": 9,
+          "context_tokens": 0,
+          "response_tokens": 43
+        }
+      ]
+    }
+  ]
+}

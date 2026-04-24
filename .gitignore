@@ -1,0 +1,5 @@
+.venv
+.env
+chroma_data/
+episodes/
+__pycache__/
